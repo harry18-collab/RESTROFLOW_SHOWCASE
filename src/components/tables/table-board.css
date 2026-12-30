@@ -1,0 +1,29 @@
+/* Live table board: one colour per table state. Colours are also used as
+   text labels + icons-free patterns so states never rely on colour alone. */
+.tb-legend{display:flex;flex-wrap:wrap;gap:8px 14px;margin:0 0 12px;padding:10px 12px;border:1px solid var(--rf-border);border-radius:10px;background:var(--rf-card);font-size:11px;color:var(--rf-text)}
+.tb-legend span{display:inline-flex;align-items:center;gap:6px}
+.tb-legend i{width:12px;height:12px;border-radius:4px;display:inline-block}
+.tb-legend b{color:var(--rf-muted);font-weight:600}
+.tb-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:11px}
+.tb-card{position:relative;display:flex;flex-direction:column;gap:6px;padding:12px 12px 11px;border:2px solid var(--tb-color);border-radius:12px;background:linear-gradient(180deg,var(--tb-tint),var(--rf-card) 75%);color:var(--rf-text);min-height:150px}
+.tb-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.tb-label{font:700 18px var(--serif);letter-spacing:-.3px}
+.tb-state{display:inline-flex;align-items:center;gap:5px;padding:3px 8px;border-radius:999px;background:var(--tb-color);color:#fff;font-size:10px;font-weight:700;letter-spacing:.2px;white-space:nowrap}
+.tb-meta{color:var(--rf-muted);font-size:10px;line-height:1.5}
+.tb-amount{font-size:12px;font-weight:700}
+.tb-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.tb-actions button{min-height:30px;padding:5px 9px;border:1px solid var(--tb-color);border-radius:8px;background:transparent;color:var(--rf-text);font-size:10px;font-weight:600;cursor:pointer}
+.tb-actions button.tb-primary{background:var(--tb-color);color:#fff}
+.tb-actions button:disabled{opacity:.55;cursor:default}
+.tb-NEW_ORDER{--tb-color:#e5484d;--tb-tint:#e5484d26}
+.tb-NEW_ORDER .tb-state{animation:tb-pulse 1.4s ease-in-out infinite}
+.tb-PREPARING{--tb-color:#e38b12;--tb-tint:#e38b1226}
+.tb-READY{--tb-color:#0ea5b7;--tb-tint:#0ea5b726}
+.tb-SERVED{--tb-color:#8e5cf0;--tb-tint:#8e5cf026}
+.tb-PAID{--tb-color:#1f9d55;--tb-tint:#1f9d5526}
+.tb-OCCUPIED{--tb-color:#3b7bf0;--tb-tint:#3b7bf026}
+.tb-EMPTY{--tb-color:#6b7d77;--tb-tint:transparent}
+.tb-EMPTY{border-style:dashed}
+@keyframes tb-pulse{0%,100%{opacity:1}50%{opacity:.55}}
+@media (prefers-reduced-motion:reduce){.tb-NEW_ORDER .tb-state{animation:none}}
+.tb-pay-row{display:flex;flex-wrap:wrap;gap:5px;align-items:center;font-size:10px;color:var(--rf-muted)}

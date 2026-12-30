@@ -1,0 +1,20 @@
+/*
+ * Readability safety net (loaded last).
+ * Small helper texts without their own class inherited 7–8px sizes from tiny
+ * parents. Keep them at least 10px. Small font sizes in the stylesheets are
+ * raised at build time by build/light-theme-plugin.ts (readableFonts).
+ */
+:where(.portal-frame, .customer-menu-app, .landing-page, .auth-page) small:not([class]) {
+  font-size: max(10px, 0.85em);
+}
+.pos-page .pos-ticket-panel .pos-special-note small { font-size: 10px; }
+.customer-menu-app .menu-bottom-note small { font-size: 10px; }
+
+/* Long words (dish names, IDs, emails) wrap instead of running out of cards. */
+:where(.portal-frame, .customer-menu-app) :is(td, .portal-order-info-item span, .kds-item-copy strong, .menu-item-card strong, .checkout-line strong, .cart-line strong, .tracking-line span) {
+  overflow-wrap: anywhere;
+}
+
+/* Kitchen card context row (source, type, table, timer) wraps on narrow cards */
+.kds-page .kds-order-card .kds-ticket-context { flex-wrap: wrap; row-gap: 6px; }
+.kds-page .kds-order-card .kds-ticket-context .kds-ticket-timer { margin-left: auto; }

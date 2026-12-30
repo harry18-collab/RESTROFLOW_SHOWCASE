@@ -1,0 +1,22 @@
+/* Owner page: full-width portal main without the restaurant sidebar. */
+.platform-main{width:100%;margin-left:0}
+.platform-brand{display:flex;align-items:center;gap:9px}
+.platform-brand>span{width:30px;height:30px;display:grid;place-items:center;border-radius:9px;color:#062219;background:var(--rf-mint)}
+.platform-brand strong{font:700 15px var(--serif)}
+.platform-brand small{padding:3px 6px;border:1px solid #285441;border-radius:4px;color:var(--rf-mint);font-size:8px;font-weight:700;letter-spacing:.6px}
+.platform-grid{display:grid;grid-template-columns:minmax(280px,360px) minmax(0,1fr);gap:14px;align-items:start}
+.platform-form .portal-primary-button{width:100%;margin-top:6px}
+.platform-form .portal-field small{color:var(--rf-muted);font-size:9px;font-weight:400}
+.platform-table{min-width:620px}
+.platform-table td{font-size:10px}
+.platform-owner-name{display:block;color:var(--rf-text)}
+.platform-owner-email{display:block;margin-top:3px;color:var(--rf-muted);font-size:9px}
+.platform-warn{border-color:#70582e;background:#2c2414;color:#f2d093}
+.platform-dismiss{margin-left:auto;padding:4px;border:0;background:transparent;color:inherit;cursor:pointer}
+@media (max-width:900px){.platform-grid{grid-template-columns:1fr}}
+.platform-row-actions{display:flex;gap:6px;justify-content:flex-end}
+.platform-demo{margin-top:14px}
+.platform-demo .portal-panel-toolbar{margin-bottom:0}
+.platform-demo strong{display:inline-flex;align-items:center;gap:6px}
+.platform-demo small{max-width:760px;line-height:1.5}
+@media (max-width:700px){.platform-demo .portal-panel-toolbar{flex-direction:column;align-items:flex-start}}
